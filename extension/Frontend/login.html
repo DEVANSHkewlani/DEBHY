@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Extension Login - Dark Aesthetic</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "primary": "#3b82f6",
+                "neon-cyan": "#00f3ff",
+                "neon-purple": "#bc13fe",
+                "neon-rose": "#ff007c",
+                "background-dark": "#050505",
+                "card-start": "#1a1a1a",
+                "card-end": "#0a0a0a",
+              },
+              fontFamily: {
+                "display": ["Inter"]
+              },
+              borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px"},
+            },
+          },
+        }
+    </script>
+<style type="text/tailwindcss">
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .glowing-input:focus {
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.3);
+            border-color: #3b82f6;
+        }
+        .neon-text-shadow {
+            text-shadow: 0 0 10px currentColor;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #2a2a2a;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-background-dark font-display text-white selection:bg-primary/30">
+<div class="flex h-screen w-full overflow-hidden">
+<div class="flex-1 flex flex-col h-full border-r border-white/5 max-w-[420px] bg-background-dark">
+<div class="flex flex-col gap-1 p-6 pb-4">
+<h1 class="text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-500 tracking-tight text-2xl font-bold leading-tight text-center mt-4">Welcome Back</h1>
+<p class="text-gray-500 text-sm font-normal leading-normal text-center">Secure access to your smart workspace</p>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar px-6 pb-6 flex flex-col justify-center">
+<div class="bg-gradient-to-b from-white/5 to-transparent rounded-2xl p-6 border border-white/10 flex flex-col gap-6 shadow-2xl">
+<div class="flex flex-col items-center gap-2 mb-2">
+<div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary to-blue-700 flex items-center justify-center shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-white text-4xl font-bold">bolt</span>
+</div>
+</div>
+<div class="flex flex-col gap-5">
+<div class="flex flex-col gap-2">
+<label class="text-[10px] font-bold text-gray-500 uppercase tracking-widest ml-1">Work Email</label>
+<div class="relative group">
+<input class="form-input glowing-input w-full rounded-xl text-white border-white/10 bg-black/40 h-12 placeholder:text-gray-600 px-4 text-sm focus:ring-0 transition-all" placeholder="name@company.com" type="email"/>
+<div class="absolute right-3 top-3">
+<span class="material-symbols-outlined text-gray-600 text-xl group-focus-within:text-primary transition-colors">alternate_email</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-center ml-1">
+<label class="text-[10px] font-bold text-gray-500 uppercase tracking-widest">Security Key</label>
+<a class="text-[10px] font-bold text-primary uppercase tracking-widest hover:text-blue-400 transition-colors" href="#">Forgot?</a>
+</div>
+<div class="relative group">
+<input class="form-input glowing-input w-full rounded-xl text-white border-white/10 bg-black/40 h-12 placeholder:text-gray-600 px-4 text-sm focus:ring-0 transition-all" placeholder="••••••••••••" type="password"/>
+<div class="absolute right-3 top-3">
+<span class="material-symbols-outlined text-gray-600 text-xl group-focus-within:text-primary transition-colors">lock</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center gap-2">
+<span class="text-xs font-semibold text-gray-400">Trust this device</span>
+</div>
+<div class="w-10 h-5 bg-white/5 rounded-full relative cursor-pointer border border-white/10 hover:border-white/20 transition-all group">
+<div class="absolute left-1 top-1 w-2.5 h-2.5 bg-gray-600 rounded-full group-hover:bg-gray-400 transition-all"></div>
+</div>
+</div>
+<button class="w-full bg-gradient-to-r from-primary to-blue-700 hover:from-blue-500 hover:to-blue-600 text-white font-bold py-4 rounded-xl text-xs uppercase tracking-[0.2em] shadow-lg shadow-primary/20 transition-all active:scale-[0.98] mt-2">
+                        LOGIN
+                    </button>
+</div>
+<div class="relative flex items-center py-2">
+<div class="flex-grow border-t border-white/5"></div>
+<span class="flex-shrink mx-4 text-[10px] font-black text-gray-600 uppercase tracking-widest">Or authenticate with</span>
+<div class="flex-grow border-t border-white/5"></div>
+</div>
+<div class="flex gap-3">
+<button class="flex-1 bg-black/40 border border-white/10 hover:border-white/20 h-11 rounded-xl flex items-center justify-center transition-all group">
+<img alt="GitHub" class="w-5 h-5 opacity-50 group-hover:opacity-100 transition-opacity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOTj69tmQLOtUAKJ0d-h_EovvB0nBAjddKza8Y_G6hLxsjtLmFRmhs_cj3qOMCgJ4hwx3OGEpmJCPQ9ZFB6PO2XHX9HKH9AHjQOglG3hmEURGELttDO_8uqAFfb8Px6SIe7mc2dUFOVrK7qtD117y8A8Qm-jzuxz3umvcdCVtv-YBDp8Z_R2A4gbqf-OG4GWOz5hX8jKnyejUZYw0UTAPbcbqW4mPhTMQZDXfs7DQ2cJTHZqKnpbtOsyBRcuqDKniYwY0VUn0jl2g"/>
+</button>
+<button class="flex-1 bg-black/40 border border-white/10 hover:border-white/20 h-11 rounded-xl flex items-center justify-center transition-all group">
+<span class="material-symbols-outlined text-gray-500 group-hover:text-white transition-colors">language</span>
+</button>
+</div>
+</div>
+<div class="mt-8 text-center">
+<p class="text-[11px] text-gray-500">New to the orchestrator? <a class="text-primary font-bold hover:underline" href="#">Create Account</a></p>
+</div>
+</div>
+</div>
+<div class="w-16 h-full bg-black flex flex-col items-center py-8 gap-10 border-l border-white/5">
+<div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-primary to-blue-700 flex items-center justify-center shadow-lg shadow-primary/30 cursor-pointer">
+<span class="material-symbols-outlined text-white text-2xl font-bold">bolt</span>
+</div>
+<div class="flex-1 flex flex-col gap-8 mt-4">
+<div class="relative group cursor-pointer flex flex-col items-center">
+<span class="material-symbols-outlined text-gray-500 hover:text-white transition-all text-[26px]">chat_bubble</span>
+<span class="absolute right-0 top-0 w-2 h-2 bg-neon-rose rounded-full border-2 border-black shadow-[0_0_8px_#ff007c]"></span>
+</div>
+<div class="group cursor-pointer flex flex-col items-center">
+<span class="material-symbols-outlined text-gray-500 hover:text-white transition-all text-[26px]">hourglass_empty</span>
+</div>
+<div class="relative group cursor-pointer flex flex-col items-center">
+<span class="material-symbols-outlined text-gray-500 hover:text-white transition-all text-[26px]">bookmark</span>
+</div>
+<div class="group cursor-pointer flex flex-col items-center">
+<span class="material-symbols-outlined text-gray-500 hover:text-white transition-all text-[26px]">auto_awesome</span>
+</div>
+</div>
+<div class="flex flex-col gap-8">
+<div class="group cursor-pointer flex flex-col items-center">
+<span class="material-symbols-outlined text-gray-500 hover:text-white transition-all text-[26px]">settings</span>
+</div>
+<div class="w-10 h-10 rounded-2xl border-2 border-white/10 p-0.5 hover:border-primary/50 transition-colors cursor-pointer group">
+<div class="w-full h-full rounded-xl bg-cover bg-center grayscale transition-all" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBtS7KBk7-_nQxpoz6v5zYOyjtz0L96UIQNLsFe0_ZGiYtlO71L071aJsoqXJRzJy1Wvy0cZL0gZTTsiY1bZuuM6YzEcyMX9Ui70_itqGSUXZhmn2rFcRVGNM3wVeJZ2Mw0NJFi0Ty4mV0xJTHo332KLF-ko9b5JPD5Ggrjj3o4eT2YGnqo0SE6sMbu6QYZ1OHyHZ6MxFblD4g1Plp5iTIxFPQ5pXcS2dNLcjDAdqwS2TjHDYBMnTaafEGN3Qg2y6IPglseBJTN9lM");'></div>
+</div>
+</div>
+</div>
+</div>
+
+</body></html>

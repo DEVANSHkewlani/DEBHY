@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Dark Smart Bookmarks &amp; Timers</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#3b82f6",
+                        "neon-cyan": "#00f3ff",
+                        "neon-purple": "#bc13fe",
+                        "neon-rose": "#ff007c",
+                        "background-dark": "#050505",
+                        "card-start": "#1a1a1a",
+                        "card-end": "#0a0a0a",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style type="text/tailwindcss">
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #2a2a2a;
+            border-radius: 10px;
+        }
+        .glowing-input:focus {
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.3);
+            border-color: #3b82f6;
+        }
+        .neon-text-shadow {
+            text-shadow: 0 0 10px currentColor;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+
+<body class="bg-background-dark font-display text-white selection:bg-primary/30">
+    <div class="flex h-screen w-full overflow-hidden">
+        <div class="flex-1 flex flex-col h-full border-r border-white/5 max-w-[420px] bg-background-dark">
+            <div class="flex flex-col gap-1 p-6 pb-4">
+                <h1
+                    class="text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-500 tracking-tight text-2xl font-bold leading-tight">
+                    Smart Bookmarks</h1>
+                <p class="text-gray-500 text-sm font-normal leading-normal">Orchestrate your focus with AI bookmarks</p>
+            </div>
+            <div class="flex-1 overflow-y-auto custom-scrollbar px-6 pb-6">
+                <div id="addBookmarkPanel"
+                    class="bg-gradient-to-b from-white/5 to-transparent rounded-2xl p-5 mt-2 border border-white/10 flex flex-col gap-5 shadow-2xl">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-white/90 text-sm font-semibold tracking-wide uppercase">Add New Bookmark</h2>
+                        <span id="collapseArrow"
+                            class="material-symbols-outlined text-gray-500 cursor-pointer hover:text-white transition-colors">keyboard_arrow_up</span>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <label class="text-[10px] font-bold text-gray-500 uppercase tracking-widest ml-1">Destination
+                            URL</label>
+                        <div class="relative group">
+                            <input id="bookmarkUrl"
+                                class="form-input glowing-input w-full rounded-xl text-white border-white/10 bg-black/40 h-11 placeholder:text-gray-600 px-4 text-sm focus:ring-0 transition-all"
+                                placeholder="https://resource.io/docs" value="" />
+                            <div class="absolute right-3 top-2.5">
+                                <span
+                                    class="material-symbols-outlined text-primary text-xl opacity-70 group-hover:opacity-100 transition-opacity">magic_button</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <label
+                            class="text-[10px] font-bold text-gray-500 uppercase tracking-widest ml-1">Categorization</label>
+                        <div class="flex gap-2 flex-wrap">
+                            <div
+                                class="flex h-7 items-center justify-center gap-x-1 rounded-lg bg-primary/10 text-primary px-3 border border-primary/20 hover:bg-primary/20 transition-colors cursor-pointer">
+                                <span class="material-symbols-outlined text-[14px]">tag</span>
+                                <p class="text-[11px] font-bold">Deep Work</p>
+                            </div>
+                            <div
+                                class="flex h-7 items-center justify-center gap-x-1 rounded-lg bg-white/5 text-gray-300 px-3 border border-white/5 hover:border-white/20 transition-all cursor-pointer">
+                                <span class="material-symbols-outlined text-[14px]">tag</span>
+                                <p class="text-[11px] font-medium">Resources</p>
+                            </div>
+                            <div
+                                class="flex h-7 items-center justify-center gap-x-1 rounded-lg bg-transparent border border-dashed border-white/20 text-gray-500 px-3 hover:border-white/40 hover:text-gray-300 transition-all cursor-pointer">
+                                <span class="material-symbols-outlined text-[14px]">add</span>
+                                <p class="text-[11px] font-medium">Add Tag</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <label class="text-[10px] font-bold text-gray-500 uppercase tracking-widest ml-1">Smart
+                            Notes</label>
+                        <textarea id="bookmarkNotes"
+                            class="form-input glowing-input w-full resize-none rounded-xl text-white border-white/10 bg-black/40 min-h-[70px] placeholder:text-gray-600 p-3 text-sm focus:ring-0 transition-all"
+                            placeholder="Auto-summarization enabled..."></textarea>
+                    </div>
+                    <div class="flex flex-col gap-3 pt-4 border-t border-white/5">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-primary">alarm_on</span>
+                                <span class="text-xs font-semibold text-gray-300">Countdown Deadline</span>
+                            </div>
+                            <div id="deadlineToggle" data-enabled="true"
+                                class="w-10 h-5 bg-primary/20 rounded-full relative cursor-pointer border border-primary/40 group">
+                                <div
+                                    class="absolute right-1 top-1 w-2.5 h-2.5 bg-primary rounded-full shadow-[0_0_8px_rgba(59,130,246,0.8)]">
+                                </div>
+                            </div>
+                        </div>
+                        <div id="deadlineInputs" class="flex gap-2">
+                            <input id="deadlineDate"
+                                class="form-input glowing-input flex-1 rounded-lg text-white border-white/10 bg-black/40 h-9 px-3 text-[11px] focus:ring-0"
+                                type="date" value="2024-12-31" />
+                            <input id="deadlineTime"
+                                class="form-input glowing-input flex-1 rounded-lg text-white border-white/10 bg-black/40 h-9 px-3 text-[11px] focus:ring-0"
+                                type="time" value="23:59" />
+                        </div>
+                    </div>
+                    <button id="saveBookmarkBtn"
+                        class="w-full bg-primary hover:bg-blue-500 text-white font-bold py-3.5 rounded-xl text-xs uppercase tracking-widest shadow-lg shadow-primary/20 transition-all active:scale-[0.98]">
+                        Secure Bookmark
+                    </button>
+                </div>
+                <div class="mt-10 mb-5 flex items-center justify-between">
+                    <h3 class="text-[10px] font-black text-gray-500 uppercase tracking-[0.2em]">Live Queue (3)</h3>
+                    <span
+                        class="material-symbols-outlined text-gray-500 text-lg cursor-pointer hover:text-white">tune</span>
+                </div>
+                <div class="flex flex-col gap-4">
+                    <div
+                        class="group relative overflow-hidden bg-gradient-to-br from-card-start to-card-end rounded-2xl p-5 border border-white/5 hover:border-white/10 transition-all">
+                        <div
+                            class="absolute top-0 right-0 w-32 h-32 bg-neon-rose/5 blur-3xl rounded-full -mr-16 -mt-16 pointer-events-none">
+                        </div>
+                        <div class="flex justify-between items-start mb-4 relative z-10">
+                            <div class="flex gap-4">
+                                <div
+                                    class="w-12 h-12 rounded-xl bg-black border border-white/10 flex items-center justify-center overflow-hidden shrink-0">
+                                    <img class="w-7 h-7" data-alt="Figma logo icon"
+                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKlg0rCJPHmALgMEvOK4pSJqo9y6Eqnpq0t4THjEYxrnQNUDtdDw3TP72box9z0bWx8pH5iMLa1XmY9grv9tJthHwcs8r5ODMgZ5ElFz0xd5o3Ducs_exEdRJA8rfhugp-m5dqv5e8tHAWipWPwQDvMj8lr58mhg8Mw_FztN8Se67WuuJOhq8gqaNUF2c2-4ELtNT9wNA7D5KHNvRq0PnQTFEvQsttP6JXxa1aQVyISDb_JvzGs6po7LhRP2gJfZfLL_8MYTCVbA0" />
+                                </div>
+                                <div>
+                                    <h4
+                                        class="text-sm font-bold text-white group-hover:text-primary transition-colors line-clamp-1">
+                                        Global Design Tokens</h4>
+                                    <p class="text-[10px] text-gray-500 font-mono mt-0.5 line-clamp-1">
+                                        figma.com/file/2024-v3</p>
+                                </div>
+                            </div>
+                            <span
+                                class="material-symbols-outlined text-gray-600 hover:text-white cursor-pointer transition-colors">more_horiz</span>
+                        </div>
+                        <div class="flex items-end justify-between relative z-10 mt-6">
+                            <div class="flex gap-1.5">
+                                <span
+                                    class="px-2 py-1 bg-black/50 border border-white/5 text-[9px] font-bold rounded-md text-gray-400 uppercase tracking-tighter">System</span>
+                                <span
+                                    class="px-2 py-1 bg-black/50 border border-white/5 text-[9px] font-bold rounded-md text-gray-400 uppercase tracking-tighter">V3</span>
+                            </div>
+                            <div class="flex flex-col items-end">
+                                <span
+                                    class="text-[9px] uppercase font-black text-neon-rose mb-1 opacity-70 tracking-widest">Urgent</span>
+                                <div
+                                    class="flex items-center gap-2 text-neon-rose font-mono text-xl font-bold neon-text-shadow leading-none">
+                                    <span class="material-symbols-outlined text-sm">bolt</span>
+                                    02:45:12
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="group relative overflow-hidden bg-gradient-to-br from-card-start to-card-end rounded-2xl p-5 border border-white/5 hover:border-white/10 transition-all">
+                        <div
+                            class="absolute top-0 right-0 w-32 h-32 bg-neon-cyan/5 blur-3xl rounded-full -mr-16 -mt-16 pointer-events-none">
+                        </div>
+                        <div class="flex justify-between items-start mb-4 relative z-10">
+                            <div class="flex gap-4">
+                                <div
+                                    class="w-12 h-12 rounded-xl bg-black border border-white/10 flex items-center justify-center overflow-hidden shrink-0">
+                                    <img class="w-7 h-7" data-alt="GitHub logo icon"
+                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOTj69tmQLOtUAKJ0d-h_EovvB0nBAjddKza8Y_G6hLxsjtLmFRmhs_cj3qOMCgJ4hwx3OGEpmJCPQ9ZFB6PO2XHX9HKH9AHjQOglG3hmEURGELttDO_8uqAFfb8Px6SIe7mc2dUFOVrK7qtD117y8A8Qm-jzuxz3umvcdCVtv-YBDp8Z_R2A4gbqf-OG4GWOz5hX8jKnyejUZYw0UTAPbcbqW4mPhTMQZDXfs7DQ2cJTHZqKnpbtOsyBRcuqDKniYwY0VUn0jl2g" />
+                                </div>
+                                <div>
+                                    <h4
+                                        class="text-sm font-bold text-white group-hover:text-primary transition-colors line-clamp-1">
+                                        REST API Schema v2.1</h4>
+                                    <p class="text-[10px] text-gray-500 font-mono mt-0.5 line-clamp-1">
+                                        github.com/api/repo-main</p>
+                                </div>
+                            </div>
+                            <span
+                                class="material-symbols-outlined text-gray-600 hover:text-white cursor-pointer transition-colors">more_horiz</span>
+                        </div>
+                        <div class="flex items-end justify-between relative z-10 mt-6">
+                            <div class="flex gap-1.5">
+                                <span
+                                    class="px-2 py-1 bg-black/50 border border-white/5 text-[9px] font-bold rounded-md text-gray-400 uppercase tracking-tighter">API</span>
+                            </div>
+                            <div class="flex flex-col items-end">
+                                <span
+                                    class="text-[9px] uppercase font-black text-neon-cyan mb-1 opacity-70 tracking-widest">Active</span>
+                                <div
+                                    class="flex items-center gap-2 text-neon-cyan font-mono text-xl font-bold neon-text-shadow leading-none">
+                                    <span class="material-symbols-outlined text-sm">timer</span>
+                                    48:12:05
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="group relative overflow-hidden bg-gradient-to-br from-card-start to-card-end rounded-2xl p-5 border border-white/5 hover:border-white/10 transition-all">
+                        <div class="flex justify-between items-start mb-4 relative z-10">
+                            <div class="flex gap-4">
+                                <div
+                                    class="w-12 h-12 rounded-xl bg-black border border-white/10 flex items-center justify-center overflow-hidden shrink-0">
+                                    <span class="material-symbols-outlined text-gray-400">language</span>
+                                </div>
+                                <div>
+                                    <h4
+                                        class="text-sm font-bold text-white group-hover:text-primary transition-colors line-clamp-1">
+                                        Productivity Meta-Learning</h4>
+                                    <p class="text-[10px] text-gray-500 font-mono mt-0.5 line-clamp-1">
+                                        medium.com/@reader/productivity</p>
+                                </div>
+                            </div>
+                            <span
+                                class="material-symbols-outlined text-gray-600 hover:text-white cursor-pointer transition-colors">more_horiz</span>
+                        </div>
+                        <div class="flex gap-1.5 mt-2">
+                            <span
+                                class="px-2 py-1 bg-black/50 border border-white/5 text-[9px] font-bold rounded-md text-gray-400 uppercase tracking-tighter">Read
+                                Later</span>
+                            <span
+                                class="px-2 py-1 bg-black/50 border border-white/5 text-[9px] font-bold rounded-md text-gray-400 uppercase tracking-tighter">Psychology</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="w-16 h-full bg-black flex flex-col items-center py-8 gap-10 border-l border-white/5">
+            <div
+                class="w-11 h-11 rounded-2xl bg-gradient-to-br from-primary to-blue-700 flex items-center justify-center shadow-lg shadow-primary/30 cursor-pointer">
+                <span class="material-symbols-outlined text-white text-2xl font-bold">bolt</span>
+            </div>
+            <div class="flex-1 flex flex-col gap-8 mt-4">
+                <div class="relative group cursor-pointer flex flex-col items-center">
+                    <span
+                        class="material-symbols-outlined text-gray-500 hover:text-white transition-all text-[26px]">chat_bubble</span>
+                    <span
+                        class="absolute right-0 top-0 w-2 h-2 bg-neon-rose rounded-full border-2 border-black shadow-[0_0_8px_#ff007c]"></span>
+                </div>
+                <div class="group cursor-pointer flex flex-col items-center">
+                    <span
+                        class="material-symbols-outlined text-gray-500 hover:text-white transition-all text-[26px]">hourglass_empty</span>
+                </div>
+                <div class="relative group cursor-pointer flex flex-col items-center">
+                    <div
+                        class="absolute -left-4 top-1/2 -translate-y-1/2 w-1.5 h-6 bg-primary rounded-r-full shadow-[2px_0_8px_#3b82f6]">
+                    </div>
+                    <span class="material-symbols-outlined text-primary text-[26px] neon-text-shadow">bookmark</span>
+                </div>
+                <div class="group cursor-pointer flex flex-col items-center">
+                    <span
+                        class="material-symbols-outlined text-gray-500 hover:text-white transition-all text-[26px]">auto_awesome</span>
+                </div>
+            </div>
+            <div class="flex flex-col gap-8">
+                <div class="group cursor-pointer flex flex-col items-center">
+                    <span
+                        class="material-symbols-outlined text-gray-500 hover:text-white transition-all text-[26px]">settings</span>
+                </div>
+                <div
+                    class="w-10 h-10 rounded-2xl border-2 border-white/10 p-0.5 hover:border-primary/50 transition-colors cursor-pointer group">
+                    <div class="w-full h-full rounded-xl bg-cover bg-center grayscale group-hover:grayscale-0 transition-all"
+                        data-alt="User profile avatar"
+                        style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBtS7KBk7-_nQxpoz6v5zYOyjtz0L96UIQNLsFe0_ZGiYtlO71L071aJsoqXJRzJy1Wvy0cZL0gZTTsiY1bZuuM6YzEcyMX9Ui70_itqGSUXZhmn2rFcRVGNM3wVeJZ2Mw0NJFi0Ty4mV0xJTHo332KLF-ko9b5JPD5Ggrjj3o4eT2YGnqo0SE6sMbu6QYZ1OHyHZ6MxFblD4g1Plp5iTIxFPQ5pXcS2dNLcjDAdqwS2TjHDYBMnTaafEGN3Qg2y6IPglseBJTN9lM");'>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

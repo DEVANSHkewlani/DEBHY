@@ -1,0 +1,19 @@
+{
+  "name": "hangyo",
+  "version": "1.0.0",
+  "description": "A modern, dark-themed productivity workspace with AI-powered tools including chatbot, translator, bookmarks manager, notepad, and YouTube summarizer.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build:css": "tailwindcss -i ./extension/Frontend/css/tailwind.css -o ./extension/Frontend/css/output.css --minify"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@tailwindcss/forms": "^0.5.11",
+    "autoprefixer": "^10.4.24",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^3.4.17"
+  }
+}

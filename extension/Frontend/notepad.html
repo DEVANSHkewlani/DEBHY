@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Full Notepad Workspace Refined</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "primary": "#3b82f6",
+                "neon-cyan": "#00f3ff",
+                "neon-purple": "#bc13fe",
+                "neon-rose": "#ff007c",
+                "background-dark": "#050505",
+                "card-start": "#1a1a1a",
+                "card-end": "#0a0a0a",
+              },
+              fontFamily: {
+                "display": ["Inter"]
+              },
+              borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+            },
+          },
+        }
+    </script>
+<style type="text/tailwindcss">
+        body {
+            font-family: "Inter", sans-serif
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #2a2a2a;
+            border-radius: 10px
+        }
+        .glowing-input:focus {
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.3);
+            border-color: #3b82f6
+        }
+        .neon-text-shadow {
+            text-shadow: 0 0 10px currentColor
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px)
+        }
+        select {
+            appearance: none;
+            background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuBobX8yvbVbEmFkHPq4rD5G2sUNL8dyTQH93c-flV10_nKEyFnPAk29WvgfpC1688ZBpLpioXfd6iQ8uQvE846chNNz3OPh7zPAXeDHD72sr0R8yh1kpK2vgU7-ZO9gV6eER5q6baBumu49H2PMVPPu8BrryRrQgP29XV9vzIRcj84qMxeH7QJ5W0zj9dFK8lIpq47wkGpscuMz_e2uHWC2ZoBRsuZKbzjGm7WEsRBCFF1_NZ5EJdciFTHutyrulDz31jTncQN2c8o);
+            background-position: right 0.75rem center;
+            background-repeat: no-repeat;
+            background-size: 1.25em 1.25em;
+            padding-right: 2.5rem
+        }
+    </style>
+</head>
+<body class="bg-background-dark font-display text-white selection:bg-primary/30">
+<div class="flex h-screen w-full overflow-hidden">
+<div class="flex-1 flex flex-col h-full border-r border-white/5 max-w-[420px] bg-background-dark">
+<div class="flex flex-col gap-1 p-6 pb-4 shrink-0">
+<div class="flex items-center justify-between">
+<h1 class="text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-500 tracking-tight text-2xl font-bold leading-tight">Full Notepad Workspace</h1>
+<span class="material-symbols-outlined text-gray-500 hover:text-white cursor-pointer transition-colors">settings</span>
+</div>
+<p class="text-gray-500 text-sm font-normal leading-normal italic">Productivity focused rich-text editor</p>
+</div>
+<div class="flex-1 flex flex-col overflow-hidden px-6 pb-6">
+<div class="flex-1 flex flex-col min-h-0 bg-gradient-to-br from-card-start to-card-end rounded-2xl border border-white/5 p-4 shadow-2xl relative">
+<div class="absolute inset-0 rounded-2xl border border-white/5 pointer-events-none shadow-[inset_0_0_20px_rgba(255,255,255,0.02)]"></div>
+<div class="flex items-center justify-between mb-4 relative z-10">
+<div class="flex items-center gap-2">
+<h3 class="text-[10px] font-black text-white/90 uppercase tracking-[0.2em]">Notepad</h3>
+<div class="w-1.5 h-1.5 rounded-full bg-neon-cyan animate-pulse"></div>
+</div>
+<span class="material-symbols-outlined text-gray-500 text-lg cursor-pointer hover:text-neon-cyan transition-colors">add_circle</span>
+</div>
+<div class="flex flex-col gap-1.5 mb-4 relative z-10">
+<label class="text-[9px] font-bold text-gray-500 uppercase tracking-[0.15em] ml-1">Browse Previous Entries</label>
+<select class="bg-black/80 border-white/10 rounded-xl text-xs py-3 pl-4 focus:ring-primary focus:border-primary text-white/90 w-full shadow-inner">
+<option>Quick Meeting Notes - Oct 24</option>
+<option>Project Alpha Roadmap</option>
+<option>Useful Spanish Phrases</option>
+<option>Design System Variables</option>
+<option>Personal Goals 2024</option>
+</select>
+</div>
+<div class="flex-1 flex flex-col relative z-10 min-h-0 overflow-hidden rounded-xl border border-white/10 bg-black/40 shadow-inner">
+<div class="flex items-center gap-1.5 px-3 py-2 border-b border-white/10 bg-white/5">
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-gray-400 text-[18px]">format_bold</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-gray-400 text-[18px]">format_italic</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-gray-400 text-[18px]">format_underlined</span>
+</button>
+<div class="w-px h-4 bg-white/10 mx-1"></div>
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-gray-400 text-[18px]">format_list_bulleted</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-gray-400 text-[18px]">format_list_numbered</span>
+</button>
+<div class="w-px h-4 bg-white/10 mx-1"></div>
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-gray-400 text-[18px]">link</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-gray-400 text-[18px]">image</span>
+</button>
+</div>
+<textarea class="flex-1 w-full bg-transparent border-none text-sm p-4 focus:ring-0 text-gray-300 leading-relaxed resize-none custom-scrollbar" placeholder="Start typing your ideas here..."># Quick Meeting Notes - Oct 24
+Team sync regarding the new workspace features.
+## Key Takeaways
+• Finalize the dark theme palette with neon accents.
+• Prioritize the notepad rich-text capabilities.
+• Expand notepad to occupy full sidebar view for focus.
+Next steps: Sync with the design team regarding the workspace layout. Update the UI components to match the premium card-based theme. Ensure high contrast for readability in dark mode.</textarea>
+</div>
+<div class="flex justify-between items-center mt-4 relative z-10">
+<span class="text-[9px] text-gray-600 font-mono flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-green-500/50"></span>
+                            Auto-saved 2m ago
+                        </span>
+<div class="flex gap-2">
+<button class="px-4 py-2.5 bg-white/5 hover:bg-white/10 rounded-lg text-[10px] font-bold uppercase tracking-widest transition-colors border border-white/5 text-gray-400 hover:text-white">Discard</button>
+<button class="px-5 py-2.5 bg-neon-cyan/10 text-neon-cyan border border-neon-cyan/30 hover:bg-neon-cyan/20 rounded-lg text-[10px] font-bold uppercase tracking-widest transition-all shadow-[0_0_10px_rgba(0,243,255,0.1)] hover:shadow-[0_0_15px_rgba(0,243,255,0.2)]">Save Note</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="w-16 h-full bg-black flex flex-col items-center py-8 gap-10 border-l border-white/5 shrink-0">
+<div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-primary to-blue-700 flex items-center justify-center shadow-lg shadow-primary/30 cursor-pointer">
+<span class="material-symbols-outlined text-white text-2xl font-bold">bolt</span>
+</div>
+<div class="flex-1 flex flex-col gap-8 mt-4">
+<div class="relative group cursor-pointer flex flex-col items-center">
+<span class="material-symbols-outlined text-gray-500 group-hover:text-white transition-all text-[26px]">chat_bubble</span>
+<span class="absolute right-0 top-0 w-2 h-2 bg-neon-rose rounded-full border-2 border-black shadow-[0_0_8px_#ff007c]"></span>
+</div>
+<div class="relative group cursor-pointer flex flex-col items-center">
+<span class="material-symbols-outlined text-gray-500 group-hover:text-white transition-all text-[26px]">translate</span>
+</div>
+<div class="relative group cursor-pointer flex flex-col items-center">
+<div class="absolute -left-4 top-1/2 -translate-y-1/2 w-1.5 h-6 bg-neon-cyan rounded-r-full shadow-[2px_0_8px_#00f3ff]"></div>
+<span class="material-symbols-outlined text-neon-cyan text-[26px] neon-text-shadow">edit_note</span>
+</div>
+<div class="group cursor-pointer flex flex-col items-center">
+<span class="material-symbols-outlined text-gray-500 group-hover:text-white transition-all text-[26px]">auto_awesome</span>
+</div>
+</div>
+<div class="flex flex-col gap-8">
+<div class="group cursor-pointer flex flex-col items-center">
+<span class="material-symbols-outlined text-gray-500 group-hover:text-white transition-all text-[26px]">settings</span>
+</div>
+<div class="w-10 h-10 rounded-2xl border-2 border-white/10 p-0.5 hover:border-primary/50 transition-colors cursor-pointer group">
+<div class="w-full h-full rounded-xl bg-cover bg-center grayscale group-hover:grayscale-0 transition-all" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBtS7KBk7-_nQxpoz6v5zYOyjtz0L96UIQNLsFe0_ZGiYtlO71L071aJsoqXJRzJy1Wvy0cZL0gZTTsiY1bZuuM6YzEcyMX9Ui70_itqGSUXZhmn2rFcRVGNM3wVeJZ2Mw0NJFi0Ty4mV0xJTHo332KLF-ko9b5JPD5Ggrjj3o4eT2YGnqo0SE6sMbu6QYZ1OHyHZ6MxFblD4g1Plp5iTIxFPQ5pXcS2dNLcjDAdqwS2TjHDYBMnTaafEGN3Qg2y6IPglseBJTN9lM");'></div>
+</div>
+</div>
+</div>
+</div>
+
+</body></html>
